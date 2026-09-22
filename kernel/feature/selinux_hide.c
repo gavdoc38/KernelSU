@@ -335,9 +335,9 @@ static int ksu_selinux_hide_init_thread(void *data)
 	ksu_add_shit_to_list(KSU_SEPOLICY_CMD_TYPE, string_array(KERNEL_SU_DOMAIN));
 	ksu_add_shit_to_list(KSU_SEPOLICY_CMD_TYPE, string_array(KERNEL_SU_FILE));
 	ksu_add_shit_to_list(KSU_SEPOLICY_CMD_NORMAL_PERM, string_array("init", "adb_data_file"));
-
-	// we move this to a module instead
-	// ksu_add_shit_to_list(KSU_SEPOLICY_CMD_TYPE, string_array("adbroot"));
+	ksu_add_shit_to_list(KSU_SEPOLICY_CMD_TYPE, string_array("adbroot"));
+	ksu_add_shit_to_list(KSU_SEPOLICY_CMD_XPERM, string_array("fsck_untrusted", "fsck_untrusted", "capability", "sys_admin"));
+	ksu_add_shit_to_list(KSU_SEPOLICY_CMD_TYPE_TRANSITION, string_array("shell", "su", "process", "transition"));
 
 	int tries = 0;
 try_again:
